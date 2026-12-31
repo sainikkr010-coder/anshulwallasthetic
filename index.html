@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSHULWALLSASTHETIC</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #09090f;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            border-bottom: 1px solid #292438;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #b58aff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            color: #b58aff;
+        }
+
+        .hero p {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .search {
+            padding: 15px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 30px;
+            border: 1px solid #a477ef;
+            background: #171521;
+            color: white;
+            outline: none;
+        }
+
+        .gallery {
+            padding: 30px 7%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .wallpaper {
+            background: #171521;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .wallpaper:hover {
+            transform: translateY(-6px);
+        }
+
+        .wallpaper img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .wallpaper h3 {
+            padding: 15px;
+        }
+
+        .download {
+            margin: 0 15px 15px;
+            padding: 10px 20px;
+            background: #9259e8;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ANSHULWALLSASTHETIC</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#gallery">Wallpapers</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Find Your <span>Aesthetic</span></h1>
+    <p>Discover beautiful wallpapers for your device.</p>
+    <input class="search" type="text"
+        placeholder="Search wallpapers..."
+        id="search">
+</section>
+
+<section class="gallery" id="gallery">
+
+    <div class="wallpaper">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Night sky">
+        <h3>Night Sky</h3>
+        <button class="download" onclick="downloadImage(this)">Download</button>
+    </div>
+
+    <div class="wallpaper">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Nature">
+        <h3>Nature Aesthetic</h3>
+        <button class="download" onclick="downloadImage(this)">Download</button>
+    </div>
+
+    <div class="wallpaper">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Ocean">
+        <h3>Ocean Vibes</h3>
+        <button class="download" onclick="downloadImage(this)">Download</button>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 ANSHULWALLSASTHETIC | All Rights Reserved
+</footer>
+
+<script>
+    const search = document.getElementById("search");
+
+    search.addEventListener("input", function() {
+        const value = this.value.toLowerCase();
+
+        document.querySelectorAll(".wallpaper").forEach(card => {
+            card.style.display =
+                card.innerText.toLowerCase().includes(value)
+                ? "block" : "none";
+        });
+    });
+
+    function downloadImage(button) {
+        const image = button.parentElement.querySelector("img");
+        const link = document.createElement("a");
+
+        link.href = image.src;
+        link.download = "AnshulWallpaper.jpg";
+        link.target = "_blank";
+        link.click();
+    }
+</script>
+
+</body>
+</html>
